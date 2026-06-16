@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — TaskFlow</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard">
+
+  <!-- ── Topbar ─────────────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="topbar-logo">
+      <div class="topbar-logo-mark">T</div>
+      <span class="topbar-logo-text">TaskFlow</span>
+    </div>
+    <div class="topbar-user">
+      <div class="realtime-badge">
+        <span class="realtime-dot" id="realtimeDot"></span>
+        <span id="realtimeLabel">Connecting…</span>
+      </div>
+      <div class="topbar-avatar" id="userAvatar">?</div>
+      <span class="topbar-name" id="userName">User</span>
+      <button class="btn-logout" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <!-- ── Dashboard Body ─────────────────────────────────────── -->
+  <main class="dashboard-body">
+
+    <!-- Stats row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon all">📋</div>
+        <div><div class="stat-val" id="statAll">0</div><div class="stat-lbl">Total tasks</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon pending">🕐</div>
+        <div><div class="stat-val" id="statPending">0</div><div class="stat-lbl">Pending</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon progress">⚡</div>
+        <div><div class="stat-val" id="statProgress">0</div><div class="stat-lbl">In Progress</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon done">✅</div>
+        <div><div class="stat-val" id="statDone">0</div><div class="stat-lbl">Completed</div></div>
+      </div>
+    </div>
+
+    <!-- Controls: search, filter, add task -->
+    <div class="controls-row">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search tasks…" />
+      </div>
+
+      <select class="filter-select" id="filterStatus">
+        <option value="All">All statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+
+      <select class="filter-select" id="filterPriority">
+        <option value="All">All priorities</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+
+      <button class="btn btn-add-task" id="addTaskBtn">+ Add Task</button>
+    </div>
+
+    <!-- Task grid -->
+    <div class="tasks-grid" id="tasksGrid">
+      <div class="spinner-wrap"><div class="spinner"></div></div>
+    </div>
+  </main>
+
+  <!-- ── Add / Edit Task Modal ──────────────────────────────── -->
+  <div class="modal-overlay" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Add Task</h2>
+        <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="taskForm" novalidate>
+        <input type="hidden" id="taskId" />
+
+        <div class="form-group">
+          <label for="taskTitle">Title <span style="color:var(--danger)">*</span></label>
+          <input type="text" id="taskTitle" placeholder="What needs to be done?" maxlength="100" required />
+        </div>
+
+        <div class="form-group">
+          <label for="taskDesc">Description</label>
+          <textarea id="taskDesc" placeholder="Optional details…" maxlength="500"></textarea>
+        </div>
+
+        <div class="modal-form-row">
+          <div class="form-group">
+            <label for="taskStatus">Status</label>
+            <select id="taskStatus">
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Alert inside modal -->
+        <div class="alert" id="modalAlert"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="modalCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="modalSubmitBtn" style="width:auto">
+            Save Task
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Toast container ────────────────────────────────────── -->
+  <div id="toast-container"></div>
+
+  <!-- Socket.io client (served automatically by socket.io) -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Main dashboard script -->
+  <script src="script.js"></script>
+</body>
+</html>
